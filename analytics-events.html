@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analytics Event Catalog - 趣味拼图</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #f7f7f3; --text: #202124; --muted: #5f6368; --panel: #fff; --border: #dadce0; --accent: #0b57d0; --summary-bg: #eef4ff; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #121212; --text: #f1f3f4; --muted: #bdc1c6; --panel: #1e1f20; --border: #3c4043; --accent: #8ab4f8; --summary-bg: #182534; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; line-height: 1.65; }
+    main { width: min(880px, calc(100% - 32px)); margin: 40px auto; padding: 32px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+    h2 { margin: 32px 0 8px; font-size: 1.25rem; line-height: 1.3; }
+    p, li { font-size: 1rem; }
+    .meta { margin: 0 0 28px; color: var(--muted); }
+    .summary { padding: 16px 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--summary-bg); }
+    a { color: var(--accent); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .95em; }
+    @media (max-width: 560px) { main { width: 100%; min-height: 100vh; margin: 0; padding: 24px 18px; border: 0; border-radius: 0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Analytics Event Catalog</h1>
+    <p class="meta">趣味拼图 / <code>com.amao.pipuzzle</code></p>
+
+    <section class="summary" aria-label="Summary">
+      <p>This technical release page mirrors the wire names derived from <code>AnalyticsEvent.entries</code>, the production event-name catalog used by Firebase Analytics. Update the enum and this catalog together. These are app-activity events, not personal profile fields; selected photo contents are never event parameters.</p>
+    </section>
+
+    <section>
+      <h2>Gameplay</h2>
+      <ul>
+        <li><code>game_started</code>: a classic or themed puzzle starts.</li>
+        <li><code>daily_challenge_started</code>: a daily challenge starts.</li>
+        <li><code>puzzle_completed</code>: a puzzle is completed.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Hints and Rewards</h2>
+      <ul>
+        <li><code>hint_used</code>: hint time is used to view the source image.</li>
+        <li><code>ad_reward_earned</code>: the rewarded-ad callback grants its reward.</li>
+        <li><code>rewarded_hint_earned</code>: rewarded hint time is credited.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>In-App Review Flow</h2>
+      <ul>
+        <li><code>review_eligible</code>: local eligibility rules permit a review request.</li>
+        <li><code>review_prompt_requested</code>: the app requests the Google Play review flow.</li>
+        <li><code>review_flow_launched</code>: the Play review launch task completes successfully; this does not reveal whether a review was shown or submitted.</li>
+        <li><code>review_flow_failed</code>: the review request or launch task fails.</li>
+      </ul>
+    </section>
+
+    <p><a href="privacy-policy.html">Back to the Privacy Policy</a></p>
+  </main>
+</body>
+</html>
